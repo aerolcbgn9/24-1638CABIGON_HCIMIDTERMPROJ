@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCI101 Midterm | Aerol Cabigon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="24-1638CabigonStyle.css" />
+</head>
+<body>
+
+  <!-- ======= LANDING ======= -->
+  <div id="landing">
+    <div class="land-box">
+      <img src="24-1638CabigonIMAGES/landing-art.png" alt="" class="land-img" onerror="this.style.display='none'" />
+
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">prog_fundamentals.exe</span>
+      </div>
+
+      <div class="terminal-body">
+        <p><span class="prompt">$</span> student  <span class="val">Aerol Eugenio Cabigon</span></p>
+        <p><span class="prompt">$</span> id       <span class="val">24-1638</span></p>
+        <p><span class="prompt">$</span> section  <span class="val">SBIT-2D</span></p>
+        <p><span class="prompt">$</span> school   <span class="val">Quezon City University</span></p>
+        <p><span class="prompt">$</span> subject  <span class="val">HCI101 — Midterm Project</span></p>
+        <p><span class="prompt">$</span> <span class="cursor">_</span></p>
+      </div>
+
+      <button onclick="enterSite()">&#9654;&nbsp; RUN PROGRAM</button>
+    </div>
+  </div>
+
+  <!-- ======= APP ======= -->
+  <div id="app" style="display:none">
+
+    <header>
+      <div class="logo">
+        <img src="24-1638CabigonIMAGES/logo.png" alt="" onerror="this.style.display='none'" />
+        <span>&lt;PROG/&gt;</span>
+      </div>
+
+      <nav id="mainnav">
+        <button class="nb active" onclick="show('io')"    data-s="io">
+          <img src="24-1638CabigonIMAGES/icon-io.png"    alt="" onerror="this.style.display='none'" /> Input / Output
+        </button>
+        <button class="nb"        onclick="show('vars')"  data-s="vars">
+          <img src="24-1638CabigonIMAGES/icon-vars.png"  alt="" onerror="this.style.display='none'" /> Variables
+        </button>
+        <button class="nb"        onclick="show('cond')"  data-s="cond">
+          <img src="24-1638CabigonIMAGES/icon-cond.png"  alt="" onerror="this.style.display='none'" /> Conditionals
+        </button>
+        <button class="nb"        onclick="show('loops')" data-s="loops">
+          <img src="24-1638CabigonIMAGES/icon-loops.png" alt="" onerror="this.style.display='none'" /> Loops
+        </button>
+      </nav>
+
+      <button class="burger" onclick="toggleMob()">&#9776;</button>
+    </header>
+
+    <div id="mobnav">
+      <button onclick="show('io');toggleMob()">📥 Input / Output</button>
+      <button onclick="show('vars');toggleMob()">📦 Variables</button>
+      <button onclick="show('cond');toggleMob()">🔀 Conditionals</button>
+      <button onclick="show('loops');toggleMob()">🔁 Loops</button>
+    </div>
+
+    <main>
+
+      <!-- ===== SECTION 1: INPUT / OUTPUT ===== -->
+      <section id="s-io" class="sec active">
+        <div class="sec-head">
+          <img src="24-1638CabigonIMAGES/icon-io.png" alt="" onerror="this.style.display='none'" />
+          <div>
+            <h2>// Basic Input &amp; Output</h2>
+            <p>Accepting user input and displaying computed results</p>
+          </div>
+        </div>
+        <div class="grid">
+
+          <!-- IO-01 -->
+          <div class="card">
+            <span class="tag">IO-01</span>
+            <h3>Temperature Converter</h3>
+            <p>Convert Celsius to Fahrenheit and Kelvin.</p>
+            <label>Temperature in °C</label>
+            <input id="io1" type="number" placeholder="e.g. 37" />
+            <div class="btns">
+              <button class="run" onclick="runIO1()">&#9654; Run</button>
+              <button class="clr" onclick="clrIO1()">&#10005; Clear</button>
+            </div>
+            <div id="io1-o" class="out"></div>
+            <pre><code>let f = (celsius * 9/5) + 32;
+let k = celsius + 273.15;
+console.log(f + "°F, " + k + "K");</code></pre>
+          </div>
+
+          <!-- IO-02 -->
+          <div class="card">
+            <span class="tag">IO-02</span>
+            <h3>BMI Calculator</h3>
+            <p>Compute Body Mass Index from weight and height.</p>
+            <label>Weight (kg)</label>
+            <input id="io2w" type="number" placeholder="e.g. 60" />
+            <label>Height (cm)</label>
+            <input id="io2h" type="number" placeholder="e.g. 165" />
+            <div class="btns">
+              <button class="run" onclick="runIO2()">&#9654; Run</button>
+              <button class="clr" onclick="clrIO2()">&#10005; Clear</button>
+            </div>
+            <div id="io2-o" class="out"></div>
+            <pre><code>let h = height / 100;
+let bmi = weight / (h * h);
+console.log(bmi.toFixed(2));</code></pre>
+          </div>
+
+          <!-- IO-03 -->
+          <div class="card">
+            <span class="tag">IO-03</span>
+            <h3>Word Reverser</h3>
+            <p>Enter a word or sentence and reverse it.</p>
+            <label>Enter text</label>
+            <input id="io3" type="text" placeholder="e.g. Hello World" />
+            <div class="btns">
+              <button class="run" onclick="runIO3()">&#9654; Run</button>
+              <button class="clr" onclick="clrIO3()">&#10005; Clear</button>
+            </div>
+            <div id="io3-o" class="out"></div>
+            <pre><code>let rev = text.split("").reverse().join("");
+console.log(rev);</code></pre>
+          </div>
+
+          <!-- IO-04 -->
+          <div class="card">
+            <span class="tag">IO-04</span>
+            <h3>Bill Splitter</h3>
+            <p>Split a bill evenly among a group.</p>
+            <label>Total bill amount (₱)</label>
+            <input id="io4b" type="number" placeholder="e.g. 1500" />
+            <label>Number of people</label>
+            <input id="io4p" type="number" placeholder="e.g. 4" />
+            <div class="btns">
+              <button class="run" onclick="runIO4()">&#9654; Run</button>
+              <button class="clr" onclick="clrIO4()">&#10005; Clear</button>
+            </div>
+            <div id="io4-o" class="out"></div>
+            <pre><code>let share = totalBill / people;
+console.log("Each pays: ₱" + share);</code></pre>
+          </div>
+
+          <!-- IO-05 -->
+          <div class="card">
+            <span class="tag">IO-05</span>
+            <h3>Initials Generator</h3>
+            <p>Enter your full name and get your initials.</p>
+            <label>Full name</label>
+            <input id="io5" type="text" placeholder="e.g. Aerol Eugenio Cabigon" />
+            <div class="btns">
+              <button class="run" onclick="runIO5()">&#9654; Run</button>
+              <button class="clr" onclick="clrIO5()">&#10005; Clear</button>
+            </div>
+            <div id="io5-o" class="out"></div>
+            <pre><code>let initials = name.split(" ")
+  .map(n => n[0].toUpperCase())
+  .join(".");</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SECTION 2: VARIABLES ===== -->
+      <section id="s-vars" class="sec">
+        <div class="sec-head">
+          <img src="24-1638CabigonIMAGES/icon-vars.png" alt="" onerror="this.style.display='none'" />
+          <div>
+            <h2>// Variables &amp; Data Types</h2>
+            <p>Declaring variables and exploring data type operations</p>
+          </div>
+        </div>
+        <div class="grid">
+
+          <!-- VAR-01 -->
+          <div class="card">
+            <span class="tag">VAR-01</span>
+            <h3>String Methods</h3>
+            <p>Explore built-in string operations on your input.</p>
+            <label>Enter a sentence</label>
+            <input id="v1" type="text" placeholder="e.g. hello world" />
+            <div class="btns">
+              <button class="run" onclick="runV1()">&#9654; Run</button>
+              <button class="clr" onclick="clrV1()">&#10005; Clear</button>
+            </div>
+            <div id="v1-o" class="out"></div>
+            <pre><code>str.toUpperCase();
+str.length;
+str.includes("hello");
+str.replace("hello","hi");</code></pre>
+          </div>
+
+          <!-- VAR-02 -->
+          <div class="card">
+            <span class="tag">VAR-02</span>
+            <h3>Math Operations</h3>
+            <p>See built-in Math functions applied to a number.</p>
+            <label>Enter a number</label>
+            <input id="v2" type="number" placeholder="e.g. 49" />
+            <div class="btns">
+              <button class="run" onclick="runV2()">&#9654; Run</button>
+              <button class="clr" onclick="clrV2()">&#10005; Clear</button>
+            </div>
+            <div id="v2-o" class="out"></div>
+            <pre><code>Math.sqrt(n);   // square root
+Math.pow(n, 2); // squared
+Math.abs(-n);   // absolute
+Math.round(n);  // rounded</code></pre>
+          </div>
+
+          <!-- VAR-03 -->
+          <div class="card">
+            <span class="tag">VAR-03</span>
+            <h3>Array Methods</h3>
+            <p>Apply common array methods to your list of numbers.</p>
+            <label>Enter numbers (comma-separated)</label>
+            <input id="v3" type="text" placeholder="e.g. 5, 3, 8, 1, 9" />
+            <div class="btns">
+              <button class="run" onclick="runV3()">&#9654; Run</button>
+              <button class="clr" onclick="clrV3()">&#10005; Clear</button>
+            </div>
+            <div id="v3-o" class="out"></div>
+            <pre><code>arr.sort((a,b) => a - b);
+arr.push(newItem);
+arr.filter(n => n > 5);
+arr.map(n => n * 2);</code></pre>
+          </div>
+
+          <!-- VAR-04 -->
+          <div class="card">
+            <span class="tag">VAR-04</span>
+            <h3>Nested Object</h3>
+            <p>Create a student profile object with nested data.</p>
+            <label>Name</label>
+            <input id="v4n" type="text" placeholder="e.g. Aerol" />
+            <label>Age</label>
+            <input id="v4a" type="number" placeholder="e.g. 20" />
+            <label>Favorite subject</label>
+            <input id="v4s" type="text" placeholder="e.g. Programming" />
+            <div class="btns">
+              <button class="run" onclick="runV4()">&#9654; Run</button>
+              <button class="clr" onclick="clrV4()">&#10005; Clear</button>
+            </div>
+            <div id="v4-o" class="out"></div>
+            <pre><code>let profile = {
+  name: name,
+  age: age,
+  info: { favSubject: sub }
+};</code></pre>
+          </div>
+
+          <!-- VAR-05 -->
+          <div class="card">
+            <span class="tag">VAR-05</span>
+            <h3>typeof Checker</h3>
+            <p>Check the data type of any value you enter.</p>
+            <label>Enter any value</label>
+            <input id="v5" type="text" placeholder='e.g. 42 or true or "hello"' />
+            <div class="btns">
+              <button class="run" onclick="runV5()">&#9654; Run</button>
+              <button class="clr" onclick="clrV5()">&#10005; Clear</button>
+            </div>
+            <div id="v5-o" class="out"></div>
+            <pre><code>typeof 42        // "number"
+typeof "hello"   // "string"
+typeof true      // "boolean"
+typeof undefined // "undefined"</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SECTION 3: CONDITIONALS ===== -->
+      <section id="s-cond" class="sec">
+        <div class="sec-head">
+          <img src="24-1638CabigonIMAGES/icon-cond.png" alt="" onerror="this.style.display='none'" />
+          <div>
+            <h2>// Conditional Statements</h2>
+            <p>Using if-else, switch, and ternary for decision making</p>
+          </div>
+        </div>
+        <div class="grid">
+
+          <!-- COND-01 -->
+          <div class="card">
+            <span class="tag">COND-01</span>
+            <h3>Password Strength</h3>
+            <p>Check how strong a password is.</p>
+            <label>Enter a password</label>
+            <input id="c1" type="text" placeholder="e.g. MyP@ss123" />
+            <div class="btns">
+              <button class="run" onclick="runC1()">&#9654; Run</button>
+              <button class="clr" onclick="clrC1()">&#10005; Clear</button>
+            </div>
+            <div id="c1-o" class="out"></div>
+            <pre><code>if (pass.length >= 12 && hasSymbol)
+  strength = "Strong";
+else if (pass.length >= 8)
+  strength = "Medium";
+else strength = "Weak";</code></pre>
+          </div>
+
+          <!-- COND-02 -->
+          <div class="card">
+            <span class="tag">COND-02</span>
+            <h3>Season Checker</h3>
+            <p>Enter a month number (1–12) to get the season.</p>
+            <label>Month number (1–12)</label>
+            <input id="c2" type="number" placeholder="e.g. 6" min="1" max="12" />
+            <div class="btns">
+              <button class="run" onclick="runC2()">&#9654; Run</button>
+              <button class="clr" onclick="clrC2()">&#10005; Clear</button>
+            </div>
+            <div id="c2-o" class="out"></div>
+            <pre><code>switch(true) {
+  case m>=3 && m<=5: "Spring"; break;
+  case m>=6 && m<=8: "Summer"; break;
+  case m>=9 && m<=11:"Fall";   break;
+  default: "Winter";
+}</code></pre>
+          </div>
+
+          <!-- COND-03 -->
+          <div class="card">
+            <span class="tag">COND-03</span>
+            <h3>BMI Status</h3>
+            <p>Classify a BMI value into a health category.</p>
+            <label>BMI value</label>
+            <input id="c3" type="number" placeholder="e.g. 22.5" step="0.1" />
+            <div class="btns">
+              <button class="run" onclick="runC3()">&#9654; Run</button>
+              <button class="clr" onclick="clrC3()">&#10005; Clear</button>
+            </div>
+            <div id="c3-o" class="out"></div>
+            <pre><code>if (bmi < 18.5) "Underweight";
+else if (bmi < 25) "Normal";
+else if (bmi < 30) "Overweight";
+else "Obese";</code></pre>
+          </div>
+
+          <!-- COND-04 -->
+          <div class="card">
+            <span class="tag">COND-04</span>
+            <h3>Traffic Light</h3>
+            <p>Enter a color to get the traffic instruction.</p>
+            <label>Traffic light color</label>
+            <input id="c4" type="text" placeholder="red / yellow / green" />
+            <div class="btns">
+              <button class="run" onclick="runC4()">&#9654; Run</button>
+              <button class="clr" onclick="clrC4()">&#10005; Clear</button>
+            </div>
+            <div id="c4-o" class="out"></div>
+            <pre><code>switch(color.toLowerCase()) {
+  case "red":    "STOP";    break;
+  case "yellow": "SLOW";    break;
+  case "green":  "GO";      break;
+}</code></pre>
+          </div>
+
+          <!-- COND-05 -->
+          <div class="card">
+            <span class="tag">COND-05</span>
+            <h3>Leap Year Checker</h3>
+            <p>Check whether a year is a leap year.</p>
+            <label>Enter a year</label>
+            <input id="c5" type="number" placeholder="e.g. 2024" />
+            <div class="btns">
+              <button class="run" onclick="runC5()">&#9654; Run</button>
+              <button class="clr" onclick="clrC5()">&#10005; Clear</button>
+            </div>
+            <div id="c5-o" class="out"></div>
+            <pre><code>if ((y % 4 === 0 && y % 100 !== 0)
+    || y % 400 === 0)
+  "Leap Year";
+else "Not a Leap Year";</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SECTION 4: LOOPS ===== -->
+      <section id="s-loops" class="sec">
+        <div class="sec-head">
+          <img src="24-1638CabigonIMAGES/icon-loops.png" alt="" onerror="this.style.display='none'" />
+          <div>
+            <h2>// Loops</h2>
+            <p>Iterating with for, while, do-while, for-in, and for-of</p>
+          </div>
+        </div>
+        <div class="grid">
+
+          <!-- LOOP-01 -->
+          <div class="card">
+            <span class="tag">LOOP-01</span>
+            <h3>Multiplication Table</h3>
+            <p>Generate a multiplication table for any number.</p>
+            <label>Number (1–12)</label>
+            <input id="l1" type="number" placeholder="e.g. 7" min="1" max="12" />
+            <div class="btns">
+              <button class="run" onclick="runL1()">&#9654; Run</button>
+              <button class="clr" onclick="clrL1()">&#10005; Clear</button>
+            </div>
+            <div id="l1-o" class="out"></div>
+            <pre><code>for (let i = 1; i <= 10; i++) {
+  console.log(n + " x " + i + " = " + (n*i));
+}</code></pre>
+          </div>
+
+          <!-- LOOP-02 -->
+          <div class="card">
+            <span class="tag">LOOP-02</span>
+            <h3>FizzBuzz</h3>
+            <p>Classic FizzBuzz from 1 to N.</p>
+            <label>Count up to (max 30)</label>
+            <input id="l2" type="number" placeholder="e.g. 15" min="1" max="30" />
+            <div class="btns">
+              <button class="run" onclick="runL2()">&#9654; Run</button>
+              <button class="clr" onclick="clrL2()">&#10005; Clear</button>
+            </div>
+            <div id="l2-o" class="out"></div>
+            <pre><code>while (i <= n) {
+  if (i%15===0) print("FizzBuzz");
+  else if (i%3===0) print("Fizz");
+  else if (i%5===0) print("Buzz");
+  else print(i);  i++;
+}</code></pre>
+          </div>
+
+          <!-- LOOP-03 -->
+          <div class="card">
+            <span class="tag">LOOP-03</span>
+            <h3>Fibonacci Sequence</h3>
+            <p>Generate the Fibonacci sequence up to N terms.</p>
+            <label>Number of terms (max 15)</label>
+            <input id="l3" type="number" placeholder="e.g. 8" min="1" max="15" />
+            <div class="btns">
+              <button class="run" onclick="runL3()">&#9654; Run</button>
+              <button class="clr" onclick="clrL3()">&#10005; Clear</button>
+            </div>
+            <div id="l3-o" class="out"></div>
+            <pre><code>let a = 0, b = 1;
+do {
+  seq.push(a);
+  [a, b] = [b, a + b];
+} while (seq.length < n);</code></pre>
+          </div>
+
+          <!-- LOOP-04 -->
+          <div class="card">
+            <span class="tag">LOOP-04</span>
+            <h3>Object Info Display</h3>
+            <p>Loop through a student object and display all fields.</p>
+            <div class="btns">
+              <button class="run" onclick="runL4()">&#9654; Run</button>
+              <button class="clr" onclick="clrL4()">&#10005; Clear</button>
+            </div>
+            <div id="l4-o" class="out"></div>
+            <pre><code>let student = {
+  name:"Aerol", id:"24-1638",
+  course:"BSIT", year:2
+};
+for (let key in student) {
+  console.log(key + ": " + student[key]);
+}</code></pre>
+          </div>
+
+          <!-- LOOP-05 -->
+          <div class="card">
+            <span class="tag">LOOP-05</span>
+            <h3>Find the Largest Number</h3>
+            <p>Enter a list of numbers and find the maximum.</p>
+            <label>Numbers (comma-separated)</label>
+            <input id="l5" type="text" placeholder="e.g. 12, 7, 45, 3, 29" />
+            <div class="btns">
+              <button class="run" onclick="runL5()">&#9654; Run</button>
+              <button class="clr" onclick="clrL5()">&#10005; Clear</button>
+            </div>
+            <div id="l5-o" class="out"></div>
+            <pre><code>let max = arr[0];
+for (let num of arr) {
+  if (num > max) max = num;
+}
+console.log("Max: " + max);</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <img src="24-1638CabigonIMAGES/logo.png" alt="" onerror="this.style.display='none'" />
+      <span>Aerol Eugenio Cabigon &nbsp;|&nbsp; 24-1638 &nbsp;|&nbsp; SBIT-2D &nbsp;|&nbsp; Quezon City University &nbsp;|&nbsp; HCI101 &nbsp;|&nbsp; 2026</span>
+    </footer>
+
+  </div><!-- /app -->
+
+  <script src="24-1638CabigonScript.js"></script>
+</body>
+</html>
